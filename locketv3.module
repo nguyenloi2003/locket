@@ -13,7 +13,7 @@ deleteHeader = type=http-request, pattern=^https:\/\/api\.revenuecat\.com\/.+\/(
 
 # Locket Firebase Remote Config
 # locket_rc = type=http-response, pattern=^https:\/\/firebaseremoteconfig\.googleapis\.com\/v1\/projects\/locket-4252a\/.+, script-path=https://raw.githubusercontent.com/nguyenloi2003/locket_module/refs/heads/main/force.js?v=diag-refresh-off-1, requires-body=true, max-size=-1, timeout=60
-locket_rc = type=http-response, pattern=^https:\/\/firebaseremoteconfig\.googleapis\.com\/v1\/projects\/locket-4252a\/.+, script-path=https://raw.githubusercontent.com/nguyenloi2003/locket_module/refs/heads/main/force1.js?v=community-config-test-1, requires-body=true, max-size=-1, timeout=60
+# locket_rc = type=http-response, pattern=^https:\/\/firebaseremoteconfig\.googleapis\.com\/v1\/projects\/locket-4252a\/.+, script-path=https://raw.githubusercontent.com/nguyenloi2003/locket_module/refs/heads/main/force1.js?v=community-config-test-1, requires-body=true, max-size=-1, timeout=60
 
 # Photobooth / AI filter request
 # locket_photobooth = type=http-request, pattern=^https?:\/\/(us-central1-locket-4252a\.cloudfunctions\.net|api\.locketcamera\.com)\/generateFilteredImage.*$, script-path=https://raw.githubusercontent.com/nguyenloi2003/locket_module/refs/heads/main/photobooth-worker.js, requires-body=true, max-size=-1, timeout=60
