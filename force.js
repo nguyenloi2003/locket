@@ -2,10 +2,21 @@
 // Locket Remote Config Rewrite
 // Endpoint: firebaseremoteconfig.googleapis.com
 
-var ua = $request.headers["User-Agent"] || $request.headers["user-agent"] || "";
+var userAgentHeader = Object.keys($request.headers).find(function (name) {
+    return name.toLowerCase() === "user-agent";
+});
+var ua = userAgentHeader ? $request.headers[userAgentHeader] : null;
+var rewriteEnabled = typeof ua === "string" && ua.toLowerCase().includes("locket");
+console.log("[locket_rc] force.js started " + JSON.stringify({
+    userAgent: ua,
+    rewriteEnabled: rewriteEnabled
+}));
 var obj = JSON.parse($response.body);
+console.log("[locket_rc] response state " + JSON.stringify({
+    state: obj.state == null ? null : obj.state
+}));
 
-if (ua.includes("Locket")) {
+if (rewriteEnabled) {
     // obj.Attention = "Chúc mừng bạn! Vui lòng không bán hoặc chia sẻ cho người khác!";
     obj.entries = obj.entries || {};
 
@@ -639,11 +650,11 @@ if (ua.includes("Locket")) {
                     { overlay_id: "caption:yeu_emmm", source: "remote", caption: { background: { colors: ["#F2AFC6", "#F7C9D9", "#E5CFF4"] }, icon: { data: "💗", type: "emoji" }, max_lines: 1, text: "Happy Birthday", text_color: "#70445C", type: "static_content" } },
                     { overlay_id: "caption:happy_anniversary", source: "remote", caption: { background: { colors: ["#F4BFD3", "#F9D9CF", "#DCCDF5"] }, icon: { data: "🥂", type: "emoji" }, max_lines: 1, text: "Happy Anniversary", localized_text: { en: "Happy Anniversary", vn: "Happy Anniversary" }, text_color: "#70465F", type: "static_content" } },
                     { overlay_id: "caption:iu_nthao_nhat_the_gioi", source: "remote", caption: { background: { colors: ["#FFD1DC", "#F28BA8", "#DCCDF5"] }, icon: { data: "💗", type: "emoji" }, max_lines: 1, text: "Dalattt", localized_text: { en: "Dalattt", vn: "Dalattt" }, text_color: "#70465F", type: "static_content" } },
-                    { overlay_id: "caption:em_be_cua_tui", source: "remote", caption: { background: { colors: ["#FFF1D6", "#F4C7A1", "#D9A477"] }, icon: { data: "🧸", type: "emoji" }, max_lines: 1, text: "NThaooo là em bé của tui", localized_text: { en: "NThaooo là em bé của tui", vn: "NThaooo là em bé của tui" }, text_color: "#694A39", type: "static_content" } },
-                    { overlay_id: "caption:canh_nthao_vui_nhat", source: "remote", caption: { background: { colors: ["#FAD0E6", "#E8C7F0", "#CDB4DB"] }, icon: { data: "🌷", type: "emoji" }, max_lines: 1, text: "Ở cạnh NThaooo vui nhất", localized_text: { en: "Ở cạnh NThaooo vui nhất", vn: "Ở cạnh NThaooo vui nhất" }, text_color: "#684A68", type: "static_content" } },
+                    { overlay_id: "caption:em_be_cua_tui", source: "remote", caption: { background: { colors: ["#FFF1D6", "#F4C7A1", "#D9A477"] }, icon: { data: "🧸", type: "emoji" }, max_lines: 1, text: "Nhatranggg", localized_text: { en: "Nhatranggg", vn: "Nhatranggg" }, text_color: "#694A39", type: "static_content" } },
+                    { overlay_id: "caption:canh_nthao_vui_nhat", source: "remote", caption: { background: { colors: ["#FAD0E6", "#E8C7F0", "#CDB4DB"] }, icon: { data: "🌷", type: "emoji" }, max_lines: 1, text: "Phuquoccc", localized_text: { en: "Phuquoccc", vn: "Phuquoccc" }, text_color: "#684A68", type: "static_content" } },
                     { overlay_id: "caption:hom_nay_thuong_nthao", source: "remote", caption: { background: { colors: ["#FFD6A5", "#FFADAD", "#FF8FAB"] }, icon: { data: "🌙", type: "emoji" }, max_lines: 1, text: "Thế giới nhỏ của ngloi", localized_text: { en: "Thế giới nhỏ của ngloi", vn: "Thế giới nhỏ của ngloi" }, text_color: "#704454", type: "static_content" } },
                     { overlay_id: "caption:the_gioi_nho_nthao", source: "remote", caption: { background: { colors: ["#6C63A8", "#A89AD8", "#C3B1E1"] }, icon: { data: "🌙", type: "emoji" }, max_lines: 1, text: "Thế giới nhỏ của nthao", localized_text: { en: "Thế giới nhỏ của nthao", vn: "Thế giới nhỏ của nthao" }, text_color: "#FFFFFF", type: "static_content" } },
-                    { overlay_id: "caption:thuong_nthao_khong_het", source: "remote", caption: { background: { colors: ["#FF6B81", "#FF8FAB", "#FFC2D1"] }, icon: { data: "🍓", type: "emoji" }, max_lines: 1, text: "Thương NThaooo không hết", localized_text: { en: "Thương NThaooo không hết", vn: "Thương NThaooo không hết" }, text_color: "#663B4B", type: "static_content" } }
+                    { overlay_id: "caption:thuong_nthao_khong_het", source: "remote", caption: { background: { colors: ["#FF6B81", "#FF8FAB", "#FFC2D1"] }, icon: { data: "🍓", type: "emoji" }, max_lines: 1, text: "Vungtauuu", localized_text: { en: "Vungtauuu", vn: "Vungtauuu" }, text_color: "#663B4B", type: "static_content" } }
                 ]
             }
             // {
@@ -884,4 +895,15 @@ if (ua.includes("Locket")) {
     });
 }
 
+var responseEntries = obj.entries || {};
+var responseCameraRoll = {};
+try { responseCameraRoll = JSON.parse(responseEntries.camera_roll || "{}") || {}; } catch (e) { }
+console.log("[locket_rc] output durations (seconds) " + JSON.stringify({
+    camera_roll_video_max_duration: responseEntries.camera_roll_video_max_duration == null
+        ? null : responseEntries.camera_roll_video_max_duration,
+    camera_roll_max_duration: responseCameraRoll.max_duration == null
+        ? null : responseCameraRoll.max_duration,
+    camera_roll_trim_max_duration: responseCameraRoll.trim_max_duration == null
+        ? null : responseCameraRoll.trim_max_duration
+}));
 $done({ body: JSON.stringify(obj) });
