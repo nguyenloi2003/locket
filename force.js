@@ -25,23 +25,96 @@ if (rewriteEnabled) {
     // ============================================================
     Object.assign(obj.entries, {
         feature_gates: JSON.stringify({
+            // app_icon_picker: "enabled",
+            // camera_roll: "enabled",
+            // camera_roll_video: "enabled",
+            // camera_roll_video_upload: "enabled",
+            // camera_roll_longer_video: "enabled",
+            // longer_video_upload: "enabled",
+            // camera_theme: "enabled",
+            // locket_views: "enabled",
+            // long_captions: "enabled",
+            // longer_video: "enabled",
+            // unlimited_friends: "enabled",
+            // priority_support: "enabled",
+            // profile_badge: "enabled",
+            // remove_ads: "enabled",
+            // video: "enabled",
+            // custom_widget_frames: "enabled",
+            // streak_recovery: "enabled"
             app_icon_picker: "enabled",
             camera_roll: "enabled",
             camera_roll_video: "enabled",
+            camera_roll_video_30s: "enabled",
+            camera_roll_video_60s: "enabled",
             camera_roll_video_upload: "enabled",
+            camera_roll_video_upload_30s: "enabled",
+            camera_roll_video_upload_60s: "enabled",
             camera_roll_longer_video: "enabled",
-            longer_video_upload: "enabled",
+            camera_roll_longer_video_30s: "enabled",
+            camera_roll_longer_video_60s: "enabled",
             camera_theme: "enabled",
             locket_views: "enabled",
             long_captions: "enabled",
             longer_video: "enabled",
+            longer_video_30s: "enabled",
+            longer_video_60s: "enabled",
+            extended_video_30s: "enabled",
+            extended_video_60s: "enabled",
+            photo_library_video: "enabled",
+            photo_library_video_30s: "enabled",
+            photo_library_video_60s: "enabled",
+            gallery_video: "enabled",
+            gallery_video_30s: "enabled",
+            gallery_video_60s: "enabled",
+            can_upload_30s_video: "enabled",
+            can_upload_60s_video: "enabled",
+            can_record_30s_video: "enabled",
+            can_record_60s_video: "enabled",
+            allow_longer_video_upload: "enabled",
+            longer_video_upload: "enabled",
             unlimited_friends: "enabled",
             priority_support: "enabled",
             profile_badge: "enabled",
+            profileBadge: "enabled",
+            gold_since_badge: "enabled",
+            goldSinceBadge: "enabled",
+            gold_badge_profile_menu: "enabled",
             remove_ads: "enabled",
             video: "enabled",
+            video_15s: "enabled",
+            video_30s: "enabled",
+            video_40s: "enabled",
+            video_60s: "enabled",
+            video_upload: "enabled",
+            video_upload_30s: "enabled",
+            video_upload_60s: "enabled",
             custom_widget_frames: "enabled",
-            streak_recovery: "enabled"
+            streak_recovery: "enabled",
+            streakRecovery: "enabled",
+            streaks: "enabled",
+            streak: "enabled",
+            streak_visualizations: "enabled",
+            streak_badge: "enabled",
+            groups: "enabled",
+            private_mode: "enabled",
+            viewer_mode: "enabled",
+            close_friends: "enabled",
+            camera_filter_sheet: "enabled",
+            camera_filters: "enabled",
+            camera_filter: "enabled",
+            filter: "enabled",
+            filters: "enabled",
+            photo_filters: "enabled",
+            ai_filters: "enabled",
+            holiday_effects: "enabled",
+            holiday_filters: "enabled",
+            holiday_filter: "enabled",
+            ar_filters: "enabled",
+            face_filters: "enabled",
+            profile_cover: "enabled",
+            profile_cover_photo: "enabled",
+            profile_customization: "enabled"
         }),
         upsell_features: JSON.stringify({
             app_icon_picker: true,
@@ -59,24 +132,7 @@ if (rewriteEnabled) {
             interval: 2592000,
             profile_banner: true
         }),
-        // feature_discovery_popup_config: JSON.stringify({
-        //     tag: "LOCKET GOLD NMS",
-        //     tag_gradient: true,
-        //     tag_style: "gold_gradient",
-        //     title: "Đã Kich Hoạt 💛",
-        //     feature_set: [
-        //         {
-        //             // title: "Youtube @NightmarketServer ✨",
-        //             // body: "Nhớ Follow Kênh Ủng Hộ Mình Nhé 💛",
-        //             // imageURL: "https://i.postimg.cc/15BPkqNN/173376ce-0cb2-411c-80db-fe9adc931718.png"
-        //         }
-        //     ],
-        //     primary_button_title: "Xong",
-        //     campaign: "locket_gold_welcome_v3",
-        //     start_at: "2020-01-01T00:00:00",
-        //     end_at: "2099-12-31T23:59:59",
-        //     use_local_time_zone: true
-        // }),
+
         android_subscribe_gold_button_enabled: "false",
         profile_badge_visible: "true",
         lunar_new_year_app_icon_enabled: "true",
@@ -351,8 +407,8 @@ if (rewriteEnabled) {
         "max_camera_filters": "83"
     });
 
-    var cameraVideoDurationSeconds = 30.0;
-    var videoDurationSeconds = 30.0;
+    var cameraVideoDurationSeconds = 60.0;
+    var videoDurationSeconds = 60.0;
     var videoDurationText = videoDurationSeconds.toFixed(1);
     var originalCameraRollConfig = {};
     try { originalCameraRollConfig = JSON.parse(obj.entries.camera_roll || "{}"); } catch (e) { }
