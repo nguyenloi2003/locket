@@ -78,16 +78,16 @@ if (rewriteEnabled) {
             // extended_video_60s: "enabled",
             // photo_library_video: "enabled",
             // photo_library_video_30s: "enabled",
-            // photo_library_video_60s: "enabled",
+            photo_library_video_60s: "enabled",
             // gallery_video: "enabled",
             // gallery_video_30s: "enabled",
-            // gallery_video_60s: "enabled",
+            gallery_video_60s: "enabled",
             // can_upload_30s_video: "enabled",
-            // can_upload_60s_video: "enabled",
+            can_upload_60s_video: "enabled",
             // can_record_30s_video: "enabled",
-            // can_record_60s_video: "enabled",
+            can_record_60s_video: "enabled",
             // allow_longer_video_upload: "enabled",
-            // longer_video_upload: "enabled",
+            longer_video_upload: "enabled",
             // unlimited_friends: "enabled",
             // priority_support: "enabled",
             // profile_badge: "enabled",
@@ -446,18 +446,14 @@ if (rewriteEnabled) {
             {
                 section: "🎨 loivathao",
                 items: [
-                    // { overlay_id: "caption:halloween_2026", source: "remote", caption: { background: { colors: ["#150804", "#C8540D"] }, icon: { data: "🎃", type: "emoji" }, max_lines: 1, text: "Happy Halloween", localized_text: { en: "Happy Halloween", vn: "Happy Halloween" }, text_color: "#FFB182", type: "static_content" } },
                     { overlay_id: "caption:autumn_2026", source: "remote", caption: { background: { colors: ["#FFF3D8", "#EEC68C"] }, icon: { data: "🍂", type: "emoji" }, max_lines: 1, text: "ngynloi", localized_text: { en: "ngynloi", vn: "ngynloi" }, text_color: "#533216", type: "static_content" } },
                     { overlay_id: "caption:i_love_you", source: "remote", caption: { background: { colors: ["#FFF0F5", "#F7D2E1"] }, icon: { data: "💗", type: "emoji" }, max_lines: 1, text: "nthao", text_color: "#66334C", type: "static_content" } },
-                    // { overlay_id: "caption:yeu_cuc_dang", source: "remote", caption: { background: { colors: ["#F2B5C8", "#F8D5D9", "#F6E5D2"] }, icon: { data: "🎉", type: "emoji" }, max_lines: 1, text: "Happy New Year", text_color: "#754454", type: "static_content" } },
-                    // { overlay_id: "caption:yeu_emmm", source: "remote", caption: { background: { colors: ["#F2AFC6", "#F7C9D9", "#E5CFF4"] }, icon: { data: "🎂", type: "emoji" }, max_lines: 1, text: "Happy Birthday", text_color: "#70445C", type: "static_content" } },
-                    // { overlay_id: "caption:happy_anniversary", source: "remote", caption: { background: { colors: ["#F4BFD3", "#F9D9CF", "#DCCDF5"] }, icon: { data: "🥂", type: "emoji" }, max_lines: 1, text: "Happy Anniversary", localized_text: { en: "Happy Anniversary", vn: "Happy Anniversary" }, text_color: "#70465F", type: "static_content" } },
                     { overlay_id: "caption:hom_nay_thuong_nthao", source: "remote", caption: { background: { colors: ["#8388BF", "#A5A9D6", "#BDD1EB"] }, icon: { data: "🌙", type: "emoji" }, max_lines: 1, text: "Thế giới nhỏ của ngloi", localized_text: { en: "Thế giới nhỏ của ngloi", vn: "Thế giới nhỏ của ngloi" }, text_color: "#1B1933", type: "static_content" } },
                     { overlay_id: "caption:the_gioi_nho_nthao", source: "remote", caption: { background: { colors: ["#8275B8", "#A89AD8", "#C3B1E1"] }, icon: { data: "🌙", type: "emoji" }, max_lines: 1, text: "Thế giới nhỏ của nthao", localized_text: { en: "Thế giới nhỏ của nthao", vn: "Thế giới nhỏ của nthao" }, text_color: "#10091C", type: "static_content" } }
                 ]
             },
             {
-                section: "Happy Day",
+                section: "🌸 Happy Day",
                 items: [
                     { overlay_id: "caption:happy_day_new_year", source: "remote", caption: { background: { colors: ["#E6DDF8", "#F7EDFC"] }, icon: { data: "🎉", type: "emoji" }, max_lines: 1, text: "Happy New Year!", text_color: "#49316D", type: "static_content" } },
                     { overlay_id: "caption:happy_day_new_year_eve", source: "remote", caption: { background: { colors: ["#F7D8E7", "#E6DEF6"] }, icon: { data: "🎆", type: "emoji" }, max_lines: 1, text: "Chào năm mới!", text_color: "#593453", type: "static_content" } },
