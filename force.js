@@ -75,18 +75,18 @@ if (rewriteEnabled) {
             // longer_video_30s: "enabled",
             longer_video_60s: "enabled",
             // extended_video_30s: "enabled",
-            // extended_video_60s: "enabled",
-            // photo_library_video: "enabled",
+            extended_video_60s: "enabled",
+            photo_library_video: "enabled",
             // photo_library_video_30s: "enabled",
             photo_library_video_60s: "enabled",
-            // gallery_video: "enabled",
+            gallery_video: "enabled",
             // gallery_video_30s: "enabled",
             gallery_video_60s: "enabled",
             // can_upload_30s_video: "enabled",
             can_upload_60s_video: "enabled",
             // can_record_30s_video: "enabled",
             can_record_60s_video: "enabled",
-            // allow_longer_video_upload: "enabled",
+            allow_longer_video_upload: "enabled",
             longer_video_upload: "enabled",
             // unlimited_friends: "enabled",
             // priority_support: "enabled",
@@ -100,10 +100,10 @@ if (rewriteEnabled) {
             // video_15s: "enabled",
             // video_30s: "enabled",
             // video_40s: "enabled",
-            // video_60s: "enabled",
-            // video_upload: "enabled",
+            video_60s: "enabled",
+            video_upload: "enabled",
             // video_upload_30s: "enabled",
-            // video_upload_60s: "enabled",
+            video_upload_60s: "enabled",
             // custom_widget_frames: "enabled",
             // streak_recovery: "enabled",
             // streakRecovery: "enabled",
@@ -169,6 +169,7 @@ if (rewriteEnabled) {
     var cameraVideoDurationSeconds = 60.0;
     var videoDurationSeconds = 60.0;
     var videoDurationText = videoDurationSeconds.toFixed(1);
+    var cameraRollMaxUploadBytes = 300 * 1024 * 1024;
     var originalCameraRollConfig = {};
     try { originalCameraRollConfig = JSON.parse(obj.entries.camera_roll || "{}"); } catch (e) { }
 
@@ -200,6 +201,9 @@ if (rewriteEnabled) {
             trimMaxDuration: videoDurationSeconds,
             camera_roll_max_duration: videoDurationSeconds,
             camera_roll_video_max_duration: videoDurationSeconds,
+            max_file_size: cameraRollMaxUploadBytes,
+            max_upload_bytes: cameraRollMaxUploadBytes,
+            max_size_bytes: cameraRollMaxUploadBytes,
             quality_mbps: 0.9,
             qualityMbps: 0.9,
             flash_button: true
@@ -224,6 +228,8 @@ if (rewriteEnabled) {
         trim_max_duration: videoDurationText,
         gold_max_duration: videoDurationText,
         goldMaxDuration: videoDurationText,
+        max_file_size: String(cameraRollMaxUploadBytes),
+        max_upload_bytes: String(cameraRollMaxUploadBytes),
         video_quality_mbps: "0.9",
         video_sound_enabled: "true",
         microphone_enabled: "true",
